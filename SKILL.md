@@ -11,7 +11,6 @@ Query 雀魂(Majsoul) player data from the command line using the `majsoul-query
 
 ```bash
 # Initialize and install dependencies
-cd ~/.openclaw/workspace/skills/majsoul-query
 uv sync
 ```
 
