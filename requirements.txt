@@ -1,0 +1,6 @@
+httpx>=0.24.0
+pydantic>=1.10.0
+matplotlib>=3.6.0
+tzlocal>=4.2
+icmplib>=3.0.0
+monthdelta>=0.9.0

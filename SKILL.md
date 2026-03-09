@@ -9,14 +9,39 @@ Query 雀魂(Majsoul) player data from the command line using the `majsoul-query
 
 ## Setup
 
+### Option 1: Using uv (Recommended)
+
 ```bash
-# Initialize and install dependencies
 uv sync
+```
+
+### Option 2: Traditional venv + pip
+
+If `uv` is not installed, use traditional Python virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
 ```
 
 ## Commands
 
+### Using uv
+
 All commands should be run with `uv run` prefix:
+
+### Using traditional venv
+
+If using venv, activate it first and run commands directly:
+
+```bash
+source .venv/bin/activate
+majsoul-query <command>
+```
+
+Below examples use `uv run` prefix. If using venv, replace `uv run majsoul-query` with `majsoul-query`.
 
 ### Query Player Info
 
