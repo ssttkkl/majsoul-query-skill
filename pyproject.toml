@@ -1,0 +1,23 @@
+[project]
+name = "majsoul-query"
+version = "1.0.0"
+description = "雀魂查询 CLI 工具"
+requires-python = ">=3.8"
+dependencies = [
+    "httpx>=0.24.0",
+    "pydantic>=1.10.0",
+    "matplotlib>=3.6.0",
+    "tzlocal>=4.2",
+    "icmplib>=3.0.0",
+    "monthdelta>=0.9.0",
+]
+
+[project.scripts]
+majsoul-query = "majsoul_query.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["majsoul_query"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
