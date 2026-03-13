@@ -1,113 +1,40 @@
 ---
 name: majsoul-query
-description: Query Majsoul (雀魂) player statistics, game records, and PT trends via CLI. Use when: (1) User wants to check mahjong game records, (2) Query player stats and rankings, (3) Generate PT trend charts.
+description: Query Majsoul (雀魂) player statistics via uv run. Use when user wants to check mahjong game records or player stats. IMPORTANT: Print ALL data provided by CLI output.
 ---
 
-# Majsoul Query CLI
+# Majsoul Query
 
-Query 雀魂(Majsoul) player data from the command line using the `majsoul-query` command.
+## 使用方法（沙箱环境）
 
-## Setup
-
-### Option 1: Using uv (Recommended)
+使用 uv run 调用（推荐）：
 
 ```bash
-uv sync
+cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query info "玩家昵称"
 ```
 
-### Option 2: Traditional venv + pip
+## 命令示例
 
-If `uv` is not installed, use traditional Python virtual environment:
-
+查询玩家信息：
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e .
+cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query info "无铭金重"
 ```
 
-## Commands
-
-### Using uv
-
-All commands should be run with `uv run` prefix:
-
-### Using traditional venv
-
-If using venv, activate it first and run commands directly:
-
+查询最近对局：
 ```bash
-source .venv/bin/activate
-majsoul-query <command>
+cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query records "玩家昵称"
 ```
 
-Below examples use `uv run` prefix. If using venv, replace `uv run majsoul-query` with `majsoul-query`.
-
-### Query Player Info
-
+查询三麻数据：
 ```bash
-# Get player stats
-uv run majsoul-query info <nickname>
-
-# 3-player mode
-uv run majsoul-query info <nickname> --three
-
-# Filter by time range
-uv run majsoul-query info <nickname> --time-span 最近7天
-uv run majsoul-query info <nickname> --time-span 最近2周
-uv run majsoul-query info <nickname> --time-span 最近3个月
-
-# Filter by recent games
-uv run majsoul-query info <nickname> --limit 50
+cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query info "玩家昵称" --three
 ```
 
-### Query Records
+## 输出要求
 
-```bash
-# Query recent games (4-player)
-uv run majsoul-query records <nickname>
-
-# Query 3-player games
-uv run majsoul-query records <nickname> --three
-
-# Filter by room rank
-uv run majsoul-query records <nickname> --room-rank 玉
-```
-
-### Query Player Info
-
-```bash
-# Get player stats
-uv run majsoul-query info <nickname>
-
-# 3-player mode
-uv run majsoul-query info <nickname> --three
-```
-
-### PT Plot
-
-```bash
-# Generate PT trend chart
-uv run majsoul-query pt-plot <nickname>
-
-# Specify number of games
-uv run majsoul-query pt-plot <nickname> --games 50
-
-# Filter by time range
-uv run majsoul-query pt-plot <nickname> --time-span 最近30天
-```
-
-## Room Rank Options
-
-- `金` / `金之间` - Golden Room
-- `玉` / `玉之间` - Jade Room  
-- `王座` / `王座之间` - Throne Room
-- `东` / `东场` - East wind
-- `南` / `南场` - South wind
-
-Combinations like `金东`, `玉南`, `王座东` are also supported.
-
-## Output
-
-- Text results are printed to stdout
-- Charts are saved as PNG files in `~/.majsoul-query-cli/`
+**必须打印 CLI 提供的所有数据**，包括但不限于：
+- 玩家基本信息（昵称、段位、等级）
+- 对局统计（总局数、胜率、平均顺位）
+- 最近对局记录
+- 段位变化趋势
+- 其他所有 CLI 输出的数据
