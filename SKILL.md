@@ -1,6 +1,6 @@
 ---
 name: majsoul-query
-description: Query Majsoul (雀魂) player statistics and generate PT trend charts via uv run. Use when user wants to check mahjong game records, player stats, or PT trends. IMPORTANT: Print ALL data provided by CLI output.
+description: Query Majsoul (雀魂) player statistics and generate PT trend charts via uv run. Use when user wants to check mahjong game records, player stats, or PT trends. IMPORTANT: Print ALL data provided by CLI output. When generating PT charts, use --games 100 by default if user doesn't specify games or time span.
 ---
 
 # Majsoul Query
@@ -10,7 +10,7 @@ description: Query Majsoul (雀魂) player statistics and generate PT trend char
 使用 uv run 调用：
 
 ```bash
-cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query <命令> "玩家昵称"
+cd /AStrBot/data/skills/majsoul-query && uv run majsoul-query <命令> "玩家昵称"
 ```
 
 ## 命令示例
@@ -27,13 +27,20 @@ cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query records "玩家昵
 
 ### 生成 PT 走势图
 ```bash
-cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query pt-plot "玩家昵称"
+# 默认最近 100 场（用户未指定时使用）
+cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query pt-plot "玩家昵称" --games 100
+
+# 自定义场数
+cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query pt-plot "玩家昵称" --games 200
+
+# 时间范围
+cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query pt-plot "玩家昵称" --time-span "最近7天"
 ```
 
 ### 三麻模式
 ```bash
 cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query info "玩家昵称" --three
-cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query pt-plot "玩家昵称" --three
+cd /AstrBot/data/skills/majsoul-query && uv run majsoul-query pt-plot "玩家昵称" --three --games 100
 ```
 
 ### PT 走势图选项
